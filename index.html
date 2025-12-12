@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Rock Paper Scissors dApp</title>
+    <link rel="stylesheet" href="style.css" />
+
+    <script 
+        src="https://unpkg.com/ethers@5.7.2/dist/ethers.umd.min.js" 
+        type="application/javascript" 
+    ></script>
+
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🪨 Rock-Paper-Scissors ✂️</h1>
+            <button id="connectWalletBtn" onclick="connectWallet()">Connect Wallet</button>
+            <p>
+                <span id="accountStatus">Status: Not Connected</span>
+                <span id="accountAddress" class="address-display"></span>
+            </p>
+            <p id="contractAddressDisplay">Contract: [Your Contract Address]</p>
+        </header>
+
+        <section id="gameSection" class="game-section">
+            <h2>Make Your Move</h2>
+            <div class="move-selection">
+                <button class="move-btn" onclick="play(0)">
+                    <span role="img" aria-label="rock">🪨</span>
+                    <br> Rock
+                </button>
+                <button class="move-btn" onclick="play(1)">
+                    <span role="img" aria-label="paper">📄</span>
+                    <br> Paper
+                </button>
+                <button class="move-btn" onclick="play(2)">
+                    <span role="img" aria-label="scissors">✂️</span>
+                    <br> Scissors
+                </button>
+            </div>
+            <p id="gameStatus" class="status-message"></p>
+        </section>
+
+        <section id="historySection">
+            <h2>Game History</h2>
+            <button onclick="loadGameHistory()">Refresh History</button>
+            <ul id="gameHistoryList">
+                <li>* History will appear here *</li>
+            </ul>
+        </section>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
